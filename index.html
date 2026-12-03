@@ -1371,7 +1371,7 @@
     }
 
     /* ==========================================
-       PUBLIC VISITOR BOOKING PORTAL (?book=1)
+       PUBLIC VISITOR BOOKING PORTAL (?book)
        ========================================== */
     body.guest-portal-mode {
       padding-bottom: 2.5rem;
@@ -1433,6 +1433,60 @@
       font-size: 0.86rem;
       margin-top: 0.42rem;
       max-width: 640px;
+    }
+
+    /* Top Contact & Property Highlights Strip in Guest Hero */
+    .top-contact-strip {
+      margin-top: 1.15rem;
+      padding-top: 0.95rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      position: relative;
+      z-index: 1;
+    }
+    .contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.36rem;
+      padding: 0.4rem 0.82rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .contact-pill:hover {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: #fcd34d;
+      transform: translateY(-1px);
+    }
+    .amenity-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.36rem;
+      font-size: 0.69rem;
+      font-weight: 600;
+      color: rgba(240, 253, 250, 0.85);
+    }
+    .amenity-tag {
+      background: rgba(8, 28, 32, 0.34);
+      padding: 0.24rem 0.58rem;
+      border-radius: 0.46rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .guest-card {
@@ -1880,7 +1934,7 @@
     </div>
 
     <!-- ==========================================
-         DEDICATED VISITOR RESERVATION PORTAL (?book=1)
+         DEDICATED VISITOR RESERVATION PORTAL (?book)
          Strictly isolated from internal operations
          ========================================== -->
     <main class="guest-portal-shell" id="guestPortalShell" aria-label="Guest Room Reservation">
@@ -1894,6 +1948,21 @@
         </div>
         <h1 class="guest-hero-title">✦ Morning Glow Ella</h1>
         <p class="guest-hero-sub">Reserve your misty highland sanctuary directly. Select your dates below to view real-time room availability.</p>
+
+        <!-- Modern Top Contact & Property Highlights Strip -->
+        <div class="top-contact-strip">
+          <div class="contact-pills">
+            <a href="tel:+94743224045" class="contact-pill">📞 +94 74 322 4045</a>
+            <a href="https://wa.me/94761311099" target="_blank" rel="noopener" class="contact-pill">💬 +94 76 131 1099</a>
+            <a href="mailto:morningglowella@gmail.com" class="contact-pill">✉️ morningglowella@gmail.com</a>
+            <a href="https://maps.google.com/?q=Diyamadiththa,+Kithalella,+Ella" target="_blank" rel="noopener" class="contact-pill">📍 Diyamadiththa, Kithalella, Ella</a>
+          </div>
+          <div class="amenity-tags">
+            <span class="amenity-tag">🍽️ On-Site Restaurant</span>
+            <span class="amenity-tag">🚗 Free Parking</span>
+            <span class="amenity-tag">🍳 Open Kitchen</span>
+          </div>
+        </div>
       </div>
 
       <!-- Step 1: Select Dates & Guests -->
@@ -2008,7 +2077,10 @@
     <!-- Floating Add Booking Button -->
     <button class="fab admin-only-ui" onclick="openAddModal()" title="New Reservation">＋</button>
 
-    <div class="developer-credit">Developed by <strong>Shan Ranasinghe</strong></div>
+    <div class="developer-credit">
+      Diyamadiththa, Kithalella, Ella &bull; +94 74 322 4045 / +94 76 131 1099 &bull; morningglowella@gmail.com<br/>
+      Developed by <strong>Shan Ranasinghe</strong>
+    </div>
   </div>
 
   <!-- Bottom Navigation (4 Operational Tabs) -->
@@ -3215,6 +3287,7 @@
     function getMethodDotClass(method) {
       if (!method) return "bg-visiting";
       const m = method.toLowerCase();
+      if (m.includes("direct") || m.includes("web")) return "bg-direct";
       if (m.includes("book")) return "bg-booking";
       if (m.includes("air")) return "bg-airbnb";
       if (m.includes("phone") || m.includes("face")) return "bg-phone";
@@ -3677,13 +3750,14 @@
       const name = b.guestName || 'Guest';
       const nights = calculateNights(b.checkIn, b.checkOut);
       const note = b.notes ? `\n\nNotes for your stay: ${b.notes}` : '';
+      const contactBlock = `\n\nMorning Glow Ella\nDiyamadiththa, Kithalella, Ella\nTel / WhatsApp: +94 74 322 4045 / +94 76 131 1099\nEmail: morningglowella@gmail.com`;
       if (status === 'cancelled') {
-        return `Dear ${name},\n\nWe’re writing to confirm that your reservation at Morning Glow Ella has been cancelled. If this was unexpected, please contact us and we’ll be happy to help.\n\nWarm regards,\nMorning Glow Ella\nElla, Sri Lanka`;
+        return `Dear ${name},\n\nWe’re writing to confirm that your reservation at Morning Glow Ella has been cancelled. If this was unexpected, please contact us and we’ll be happy to help.\n\nWarm regards,${contactBlock}`;
       }
       if (status === 'checked-in') {
-        return `Ayubowan ${name},\n\nWelcome to Morning Glow Ella! We are delighted to have you staying with us in ${b.roomId}.\n\nCheck-out: ${b.checkOut}\nMeal plan: ${b.mealPlan || 'Room Only'}${note}\n\nPlease let us know anytime if we can assist with breakfast timing, local tuk-tuks, or recommendations around Ella.\n\nWarm regards,\nMorning Glow Ella`;
+        return `Ayubowan ${name},\n\nWelcome to Morning Glow Ella! We are delighted to have you staying with us in ${b.roomId}.\n\nCheck-out: ${b.checkOut}\nMeal plan: ${b.mealPlan || 'Room Only'}${note}\n\nPlease let us know anytime if we can assist with breakfast timing, local tuk-tuks, or recommendations around Ella.\n\nWarm regards,${contactBlock}`;
       }
-      return `Dear ${name},\n\nThank you for choosing Morning Glow Ella. Your reservation status is now: ${statusLabel(status)}.\n\nRoom: ${b.roomId}\nCheck-in: ${b.checkIn}\nCheck-out: ${b.checkOut} (${nights} night${nights === 1 ? '' : 's'})\nGuests: ${Number(b.adults || 2) + Number(b.children || 0)}\nMeal plan: ${b.mealPlan || 'Room Only'}${note}\n\nWe look forward to welcoming you to Ella. Please reply if you need assistance with arrival arrangements.\n\nWarm regards,\nMorning Glow Ella\nBoutique Stay & Guest Operations`;
+      return `Dear ${name},\n\nThank you for choosing Morning Glow Ella. Your reservation status is now: ${statusLabel(status)}.\n\nRoom: ${b.roomId}\nCheck-in: ${b.checkIn}\nCheck-out: ${b.checkOut} (${nights} night${nights === 1 ? '' : 's'})\nGuests: ${Number(b.adults || 2) + Number(b.children || 0)}\nMeal plan: ${b.mealPlan || 'Room Only'}${note}\n\nWe look forward to welcoming you to Ella. Please reply if you need assistance with arrival arrangements.\n\nWarm regards,${contactBlock}`;
     }
 
     function openGuestMessageModal(id, statusOverride) {
