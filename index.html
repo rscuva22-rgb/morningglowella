@@ -1070,10 +1070,125 @@
     }
 
     /* All Bookings Directory View */
+    .ledger-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.55rem;
+      margin-bottom: 0.9rem;
+    }
+    .ledger-mini-stat {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 0.65rem 0.8rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .ledger-mini-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .ledger-mini-val {
+      font-family: var(--font-serif);
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.15;
+      margin-top: 0.12rem;
+    }
+
     .ledger-list {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.7rem;
+      gap: 0.8rem;
+    }
+
+    /* Refined Guest Identity & Stay Strip inside Cards */
+    .guest-identity-row {
+      display: flex;
+      align-items: center;
+      gap: 0.68rem;
+      margin: 0.5rem 0 0.6rem;
+    }
+    .guest-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.82rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      letter-spacing: 0.04em;
+      box-shadow: 0 3px 10px rgba(15, 118, 110, 0.22);
+    }
+    .guest-identity-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .guest-identity-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--espresso);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .guest-identity-sub {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .stay-schedule-box {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.75rem;
+      padding: 0.52rem 0.72rem;
+      margin-bottom: 0.58rem;
+    }
+    .stay-date-col {
+      display: flex;
+      flex-direction: column;
+    }
+    .stay-date-col.right {
+      text-align: right;
+    }
+    .stay-date-lbl {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+    }
+    .stay-date-val {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--espresso);
+    }
+    .stay-nights-pill {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 0.22rem 0.6rem;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     /* Empty State */
@@ -1375,6 +1490,278 @@
        ========================================== */
     body.guest-portal-mode {
       padding-bottom: 2.5rem;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(20, 184, 166, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(245, 158, 11, 0.16), transparent 44%),
+        radial-gradient(circle at 75% 78%, rgba(124, 58, 237, 0.12), transparent 48%),
+        radial-gradient(circle at 18% 85%, rgba(225, 29, 72, 0.1), transparent 45%),
+        var(--bg-gradient);
+    }
+    body.guest-portal-mode .admin-only-ui,
+    body.guest-portal-mode .bottom-nav,
+    body.guest-portal-mode .fab {
+      display: none !important;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes softFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    @keyframes selectedGlow {
+      0%, 100% { box-shadow: 0 10px 28px rgba(15, 118, 110, 0.22), 0 0 0 2.5px var(--room-accent, var(--primary)); }
+      50% { box-shadow: 0 14px 34px rgba(245, 158, 11, 0.26), 0 0 0 3px var(--room-accent, var(--primary)); }
+    }
+
+    .guest-portal-shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.15rem 1rem 3rem;
+      display: none;
+    }
+    body.guest-portal-mode .guest-portal-shell {
+      display: block;
+    }
+
+    .guest-hero {
+      background: linear-gradient(125deg, #092b30 0%, #0f5c5c 35%, #1e40af 70%, #b45309 100%);
+      background-size: 220% 220%;
+      animation: gradientShift 14s ease infinite;
+      color: #ffffff;
+      border-radius: 1.45rem;
+      padding: 1.95rem 1.8rem;
+      box-shadow: 0 20px 46px rgba(11, 46, 51, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.35rem;
+    }
+    .guest-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.14) 50%, transparent 75%);
+      transform: translateX(-100%);
+      animation: heroShimmer 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+    .guest-hero::after {
+      content: "";
+      position: absolute;
+      right: -45px;
+      top: -55px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(251, 191, 36, 0.36), transparent 70%);
+      pointer-events: none;
+    }
+    .guest-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .guest-hero-title {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1.12;
+      background: linear-gradient(90deg, #ffffff 0%, #fef3c7 55%, #a7f3d0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .guest-hero-sub {
+      color: rgba(240, 253, 250, 0.92);
+      font-size: 0.88rem;
+      margin-top: 0.42rem;
+      max-width: 640px;
+    }
+
+    /* Top Contact & Property Highlights Strip in Guest Hero */
+    .top-contact-strip {
+      margin-top: 1.2rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      position: relative;
+      z-index: 1;
+    }
+    .contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.36rem;
+      padding: 0.42rem 0.86rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.74rem;
+      font-weight: 700;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .contact-pill:hover {
+      background: rgba(255, 255, 255, 0.28);
+      border-color: #fde68a;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+      transform: translateY(-2px);
+    }
+    .amenity-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.36rem;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #fef3c7;
+    }
+    .amenity-tag {
+      background: linear-gradient(135deg, rgba(15, 118, 110, 0.45), rgba(180, 83, 9, 0.45));
+      padding: 0.26rem 0.62rem;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(253, 230, 138, 0.26);
+    }
+
+    .guest-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      border-radius: 1.25rem;
+      padding: 1.35rem;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 1.2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+    .guest-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, #0f766e, #2563eb, #7c3aed, #f59e0b);
+      opacity: 0.85;
+    }
+    .guest-step-title {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .guest-step-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .guest-dates-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .guest-rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem;
+    }
+    .guest-room-option {
+      --room-accent: #0f766e;
+      --room-tint: rgba(15, 118, 110, 0.08);
+      background: linear-gradient(145deg, var(--card-solid) 0%, var(--room-tint) 100%);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--room-accent);
+      border-radius: 1.1rem;
+      padding: 1.05rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+      cursor: pointer;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease, background 0.24s ease;
+      position: relative;
+    }
+    .guest-room-option:hover:not(.is-unavailable) {
+      transform: translateY(-4px) scale(1.01);
+      border-color: var(--room-accent);
+      box-shadow: 0 14px 30px rgba(11, 46, 51, 0.14);
+    }
+    .guest-room-option.is-selected {
+      border-color: var(--room-accent);
+      background: linear-gradient(145deg, var(--room-tint) 0%, rgba(245, 158, 11, 0.12) 100%);
+      animation: selectedGlow 2.4s ease-in-out infinite;
+    }
+    .guest-room-option.is-unavailable {
+      opacity: 0.56;
+      cursor: not-allowed;
+      background: var(--input-bg);
+      border-style: dashed;
+    }
+    .guest-room-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .guest-room-tag {
+      background: var(--card-solid);
+      border: 1px solid var(--border);
+      padding: 0.18rem 0.56rem;
+      border-radius: 999px;
+    }
+    .guest-submit-colorful {
+      background: linear-gradient(125deg, #0f766e 0%, #2563eb 50%, #d97706 100%) !important;
+      background-size: 200% 200% !important;
+      animation: gradientShift 8s ease infinite;
+      box-shadow: 0 10px 26px rgba(15, 118, 110, 0.34);
+      letter-spacing: 0.02em;
+    }
+    .guest-submit-colorful:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 32px rgba(37, 99, 235, 0.36);
+    }
+
+    .guest-receipt-box {
+      background: linear-gradient(155deg, var(--card-solid) 0%, rgba(15, 118, 110, 0.08) 55%, rgba(245, 158, 11, 0.1) 100%);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 1.3rem;
+      padding: 1.75rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+    .guest-receipt-icon {
+      font-size: 2.75rem;
+      display: inline-block;
+      animation: softFloat 3s ease-in-out infinite;
+      margin-bottom: 0.35rem;
     }
     body.guest-portal-mode .admin-only-ui,
     body.guest-portal-mode .bottom-nav,
@@ -1663,9 +2050,34 @@
 
     @media (max-width: 480px) {
       .stats-strip { grid-template-columns: repeat(2, 1fr); }
+      .ledger-summary-strip { grid-template-columns: repeat(2, 1fr); }
       .matrix-grid { grid-template-columns: 1fr; }
       .form-row { grid-template-columns: 1fr; gap: 0; }
       .brand-title { font-size: 1.28rem; }
+      .room-prep-card {
+        padding: 0.88rem 0.92rem;
+      }
+      .quick-pill {
+        min-height: 32px;
+        padding: 0.26rem 0.64rem;
+        font-size: 0.73rem;
+      }
+      .card-actions-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.55rem;
+      }
+      .card-actions-buttons {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(74px, 1fr));
+        gap: 0.4rem;
+        width: 100%;
+      }
+      .card-actions-buttons .btn-action-small {
+        justify-content: center;
+        min-height: 36px;
+        font-size: 0.74rem;
+      }
     }
   </style>
 </head>
@@ -1885,8 +2297,12 @@
           <div class="section-title">
             <span>📒 Complete Reservation Ledger</span>
           </div>
-          <span class="section-count-pill" id="ledgerBadgeCount">0 Records</span>
+          <div style="display:flex; align-items:center; gap:0.45rem;">
+            <button type="button" class="btn-action-small" onclick="exportBookingsCSV()">⬇️ CSV</button>
+            <span class="section-count-pill" id="ledgerBadgeCount">0 Records</span>
+          </div>
         </div>
+        <div class="ledger-summary-strip" id="ledgerSummaryStrip"></div>
         <div id="ledgerContainer" class="ledger-list"></div>
       </div>
 
@@ -2057,7 +2473,7 @@
 
       <!-- Step 4: Booking Receipt (Shown after submission) -->
       <section class="guest-receipt-box reveal-item" id="guestReceiptSection" style="display:none;">
-        <div style="font-size:2.4rem; margin-bottom:0.35rem;">🌿</div>
+        <div class="guest-receipt-icon">🌿</div>
         <div class="brand-kicker">Reservation Received</div>
         <h2 style="font-family:var(--font-serif); font-size:1.85rem; color:var(--primary-dark); margin:0.2rem 0;">Ayubowan, <span id="receiptGuestName">Guest</span>!</h2>
         <p style="font-size:0.84rem; color:var(--text-muted); max-width:480px; margin:0 auto;">
@@ -2067,7 +2483,7 @@
         <div class="guest-receipt-details" id="receiptDetailsBox"></div>
 
         <div style="display:flex; flex-wrap:wrap; gap:0.65rem; justify-content:center; margin-top:1.1rem;">
-          <button type="button" class="btn btn-copy" style="flex:0 1 auto; padding:0.75rem 1.2rem;" onclick="resetGuestPortalForAnotherBooking()">
+          <button type="button" class="btn btn-copy" style="flex:0 1 auto; padding:0.78rem 1.25rem;" onclick="resetGuestPortalForAnotherBooking()">
             ＋ Book Another Room
           </button>
         </div>
@@ -2312,12 +2728,12 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx_d2p1rQqgLPnVuDcvRek33rC7AJVwxuWzP_Yf2P0FL_eMhr3KV7gFuzVo0XX1IGS9/exec";
 
     const ROOMS = [
-      { id: "Double Room 1", name: "Double Room 1", type: "Standard Double", capacity: "Up to 2 Guests", bed: "Queen Bed", desc: "Cozy garden-level retreat with private balcony and morning mist views." },
-      { id: "Double Room 2", name: "Double Room 2", type: "Deluxe Double", capacity: "Up to 2 Guests", bed: "King Bed", desc: "Elevated deluxe double featuring warm timber accents and tea lounge." },
-      { id: "Triple Room", name: "Triple Room", type: "Deluxe Triple", capacity: "Up to 3 Guests", bed: "1 King + 1 Single", desc: "Spacious hillside room ideal for small groups or friends exploring Ella." },
-      { id: "Family Suite", name: "Family Suite", type: "Spacious Suite", capacity: "Up to 4 Guests", bed: "2 Queen Beds", desc: "Generous interconnected suite designed for families with mountain views." },
-      { id: "Suite", name: "Suite", type: "Panoramic Suite", capacity: "Up to 2 Guests", bed: "Canopy King Bed", desc: "Signature panoramic ridge suite overlooking Ella Gap at sunrise." },
-      { id: "Double Room 3", name: "Double Room 3", type: "Standard Double", capacity: "Up to 2 Guests", bed: "Queen Bed", desc: "Quiet sanctuary surrounded by lush tropical foliage and birdsong." }
+      { id: "Double Room 1", name: "Double Room 1", type: "Standard Double", capacity: "Up to 2 Guests", bed: "Queen Bed", accent: "#0f766e", tint: "rgba(15, 118, 110, 0.09)", desc: "Cozy garden-level retreat with private balcony and morning mist views." },
+      { id: "Double Room 2", name: "Double Room 2", type: "Deluxe Double", capacity: "Up to 2 Guests", bed: "King Bed", accent: "#2563eb", tint: "rgba(37, 99, 235, 0.09)", desc: "Elevated deluxe double featuring warm timber accents and tea lounge." },
+      { id: "Triple Room", name: "Triple Room", type: "Deluxe Triple", capacity: "Up to 3 Guests", bed: "1 King + 1 Single", accent: "#d97706", tint: "rgba(217, 119, 6, 0.1)", desc: "Spacious hillside room ideal for small groups or friends exploring Ella." },
+      { id: "Family Suite", name: "Family Suite", type: "Spacious Suite", capacity: "Up to 4 Guests", bed: "2 Queen Beds", accent: "#e11d48", tint: "rgba(225, 29, 72, 0.09)", desc: "Generous interconnected suite designed for families with mountain views." },
+      { id: "Suite", name: "Suite", type: "Panoramic Suite", capacity: "Up to 2 Guests", bed: "Canopy King Bed", accent: "#7c3aed", tint: "rgba(124, 58, 237, 0.1)", desc: "Signature panoramic ridge suite overlooking Ella Gap at sunrise." },
+      { id: "Double Room 3", name: "Double Room 3", type: "Standard Double", capacity: "Up to 2 Guests", bed: "Queen Bed", accent: "#059669", tint: "rgba(5, 150, 105, 0.09)", desc: "Quiet sanctuary surrounded by lush tropical foliage and birdsong." }
     ];
 
     const HK_CYCLE = ["not-started", "in-progress", "ready", "inspected"];
@@ -2629,16 +3045,16 @@
 
         return `
           <div class="guest-room-option reveal-item ${available ? "" : "is-unavailable"} ${isSelected ? "is-selected" : ""}"
-               style="--stagger:${idx}"
+               style="--stagger:${idx}; --room-accent:${room.accent}; --room-tint:${room.tint};"
                onclick="${available ? `selectGuestRoom('${room.name}')` : `showToast('This room is already booked for your selected dates')`}">
             <div>
               <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.35rem;">
                 <div>
-                  <div style="font-weight:800; font-size:1rem; color:var(--espresso);">${escapeHtml(room.name)}</div>
-                  <div style="font-size:0.72rem; color:var(--text-muted); font-weight:600;">${escapeHtml(room.type)}</div>
+                  <div style="font-weight:800; font-size:1.02rem; color:var(--espresso);">${escapeHtml(room.name)}</div>
+                  <div style="font-size:0.72rem; color:${room.accent}; font-weight:700;">${escapeHtml(room.type)}</div>
                 </div>
                 ${available
-                  ? `<span class="status-badge badge-checkin">${isSelected ? "✓ Selected" : "Available"}</span>`
+                  ? `<span class="status-badge badge-checkin" style="${isSelected ? `background:${room.accent}; color:#ffffff;` : ''}">${isSelected ? "✓ Selected" : "Available"}</span>`
                   : `<span class="status-badge badge-cancelled">Already Booked</span>`}
               </div>
               <p style="font-size:0.78rem; color:var(--text-muted); line-height:1.45; margin-bottom:0.5rem;">
@@ -3211,13 +3627,28 @@
         `;
       } else {
         let fHtml = `<div class="ledger-list">`;
-        futureBookings.forEach((b, i) => {
+        futureBookings.forEach((b, idx) => {
           const roomObj = ROOMS.find(r => r.name === b.roomId) || { name: b.roomId, type: "Guest Room" };
-          fHtml += createRoomCardHtml(roomObj, b, b.status === 'cancelled' ? 'cancelled' : 'staying', `📅 ${b.checkIn}`, "Advance reservation scheduled.", b.checkIn, false, i);
+          fHtml += createRoomCardHtml(roomObj, b, b.status === 'cancelled' ? 'cancelled' : 'staying', `📅 ${b.checkIn}`, "Advance reservation scheduled.", b.checkIn, false, idx);
         });
         fHtml += `</div>`;
         futureContainer.innerHTML = fHtml;
       }
+    }
+
+    function getInitials(name) {
+      if (!name) return "G";
+      const parts = String(name).trim().split(/\s+/).filter(p => p && p !== "&" && p !== "and");
+      if (parts.length === 0) return "G";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function formatDisplayDate(dateStr) {
+      if (!dateStr) return "--";
+      const d = parseLocalDate(dateStr);
+      if (isNaN(d.getTime())) return dateStr;
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
     }
 
     function createRoomCardHtml(room, b, statusType, statusText, prepNote, dateStr, isTodayCard, staggerIdx = 0) {
@@ -3227,6 +3658,7 @@
       const totalGuests = Number(b.adults || 2) + Number(b.children || 0);
       const hkState = b.housekeeping || 'not-started';
       const payState = b.payment || 'unpaid';
+      const initials = getInitials(b.guestName);
 
       let quickStatusActionHtml = "";
       if (isTodayCard && b.status !== 'cancelled') {
@@ -3242,19 +3674,39 @@
           <div class="room-head">
             <div>
               <span class="room-name-title">${escapeHtml(room.name)}</span>
-              <span class="room-sub-type">${escapeHtml(room.type)} &bull; ${escapeHtml(statusLabel(b.status))}</span>
+              <span class="room-sub-type">${escapeHtml(room.type)} &bull; Ref #${escapeHtml(String(b.id).slice(-6).toUpperCase())}</span>
             </div>
             <span class="status-badge badge-${statusType}">${statusText}</span>
           </div>
 
-          <div class="guest-line">
-            <span>👤 ${escapeHtml(b.guestName)}</span>
-            <span class="stay-span-tag">${b.checkIn} → ${b.checkOut} · ${nights} night${nights === 1 ? '' : 's'}</span>
+          <!-- Monogram Guest Identity Row -->
+          <div class="guest-identity-row">
+            <div class="guest-avatar">${escapeHtml(initials)}</div>
+            <div class="guest-identity-info">
+              <div class="guest-identity-name">${escapeHtml(b.guestName)}</div>
+              <div class="guest-identity-sub">
+                <span>👥 ${totalGuests} guest${totalGuests === 1 ? '' : 's'} (${b.adults || 2}A${b.children > 0 ? `, ${b.children}C` : ''})</span>
+                <span>&bull;</span>
+                <span>🍽️ ${escapeHtml(b.mealPlan || 'Room Only')}</span>
+              </div>
+            </div>
           </div>
 
+          <!-- Clean 2-Column Stay Schedule Box -->
+          <div class="stay-schedule-box">
+            <div class="stay-date-col">
+              <span class="stay-date-lbl">Check-In</span>
+              <span class="stay-date-val">${escapeHtml(formatDisplayDate(b.checkIn))}</span>
+            </div>
+            <span class="stay-nights-pill">${nights} night${nights === 1 ? '' : 's'}</span>
+            <div class="stay-date-col right">
+              <span class="stay-date-lbl">Check-Out</span>
+              <span class="stay-date-val">${escapeHtml(formatDisplayDate(b.checkOut))}</span>
+            </div>
+          </div>
+
+          <!-- Interactive Operational Pills -->
           <div class="booking-meta">
-            <span>👥 ${totalGuests} guest${totalGuests === 1 ? '' : 's'} (${b.adults || 2}A${b.children > 0 ? `, ${b.children}C` : ''})</span>
-            <span>🍽️ ${escapeHtml(b.mealPlan || 'Room Only')}</span>
             <button type="button" class="quick-pill pay-${payState}" onclick="cyclePaymentStatus('${b.id}', event)" title="Tap to cycle payment status">
               💳 ${escapeHtml(PAY_LABELS[payState] || payState)} ↻
             </button>
@@ -3270,8 +3722,8 @@
           </div>
 
           <div class="card-actions-bar" onclick="event.stopPropagation()">
-            <span style="font-weight:600; color:var(--text-muted);"><span class="ch-dot ${methodDot}"></span>${escapeHtml(b.method)}${b.amount > 0 ? ` · LKR ${Number(b.amount).toLocaleString()}` : ''}</span>
-            <div style="display:flex; flex-wrap:wrap; gap:0.35rem;">
+            <span style="font-weight:700; color:var(--text-muted); display:inline-flex; align-items:center;"><span class="ch-dot ${methodDot}"></span>${escapeHtml(b.method)}${b.amount > 0 ? ` · LKR ${Number(b.amount).toLocaleString()}` : ''}</span>
+            <div class="card-actions-buttons" style="display:flex; flex-wrap:wrap; gap:0.38rem;">
               ${quickStatusActionHtml}
               ${phoneClean ? `
                 <a href="tel:${phoneClean}" class="btn-action-small">📞 Call</a>
@@ -3299,8 +3751,35 @@
     // ==========================================
     function renderAllBookingsLedger() {
       const container = document.getElementById("ledgerContainer");
+      const summaryStrip = document.getElementById("ledgerSummaryStrip");
       const visible = getVisibleBookings();
       document.getElementById("ledgerBadgeCount").innerText = `${visible.length} Record${visible.length === 1 ? '' : 's'}`;
+
+      const activeVisible = visible.filter(b => b.status !== 'cancelled');
+      const totalNights = activeVisible.reduce((sum, b) => sum + calculateNights(b.checkIn, b.checkOut), 0);
+      const unpaidCount = activeVisible.filter(b => b.payment === 'unpaid').length;
+      const totalAmount = activeVisible.reduce((sum, b) => sum + Number(b.amount || 0), 0);
+
+      if (summaryStrip) {
+        summaryStrip.innerHTML = `
+          <div class="ledger-mini-stat">
+            <div class="ledger-mini-label">Active Stays</div>
+            <div class="ledger-mini-val">${activeVisible.length}</div>
+          </div>
+          <div class="ledger-mini-stat">
+            <div class="ledger-mini-label">Total Nights</div>
+            <div class="ledger-mini-val">${totalNights}</div>
+          </div>
+          <div class="ledger-mini-stat">
+            <div class="ledger-mini-label">Unpaid Folios</div>
+            <div class="ledger-mini-val" style="color:${unpaidCount > 0 ? '#be123c' : 'var(--primary-dark)'};">${unpaidCount}</div>
+          </div>
+          <div class="ledger-mini-stat">
+            <div class="ledger-mini-label">Recorded Value</div>
+            <div class="ledger-mini-val">LKR ${totalAmount.toLocaleString()}</div>
+          </div>
+        `;
+      }
 
       if (visible.length === 0) {
         container.innerHTML = `
