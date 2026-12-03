@@ -44,6 +44,7 @@
       --ch-airbnb: #e11d48;
       --ch-phone: #2563eb;
       --ch-visiting: #d97706;
+      --ch-direct: #7c3aed;
 
       --shadow-sm: 0 4px 16px rgba(11, 46, 51, 0.05);
       --shadow-md: 0 12px 30px rgba(11, 46, 51, 0.09);
@@ -883,6 +884,7 @@
     .bg-airbnb { background-color: var(--ch-airbnb); }
     .bg-phone { background-color: var(--ch-phone); }
     .bg-visiting { background-color: var(--ch-visiting); }
+    .bg-direct { background-color: var(--ch-direct); }
 
     /* Timeline Table View */
     .timeline-card {
@@ -1368,6 +1370,192 @@
       }
     }
 
+    /* ==========================================
+       PUBLIC VISITOR BOOKING PORTAL (?book=1)
+       ========================================== */
+    body.guest-portal-mode {
+      padding-bottom: 2.5rem;
+    }
+    body.guest-portal-mode .admin-only-ui,
+    body.guest-portal-mode .bottom-nav,
+    body.guest-portal-mode .fab {
+      display: none !important;
+    }
+
+    .guest-portal-shell {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.15rem 1rem 3rem;
+      display: none;
+    }
+    body.guest-portal-mode .guest-portal-shell {
+      display: block;
+    }
+
+    .guest-hero {
+      background: var(--hero-gradient);
+      color: #ffffff;
+      border-radius: 1.35rem;
+      padding: 1.85rem 1.75rem;
+      box-shadow: 0 18px 42px rgba(11, 46, 51, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+    .guest-hero::after {
+      content: "";
+      position: absolute;
+      right: -45px;
+      top: -55px;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 158, 11, 0.28), transparent 70%);
+      pointer-events: none;
+    }
+    .guest-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+    .guest-hero-title {
+      font-family: var(--font-serif);
+      font-size: 2.1rem;
+      font-weight: 700;
+      line-height: 1.12;
+      color: #ffffff;
+    }
+    .guest-hero-sub {
+      color: rgba(240, 253, 250, 0.88);
+      font-size: 0.86rem;
+      margin-top: 0.42rem;
+      max-width: 640px;
+    }
+
+    .guest-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 1.15rem;
+      padding: 1.25rem;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 1.15rem;
+    }
+    .guest-step-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 0.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .guest-step-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    .guest-dates-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.7rem;
+    }
+
+    .guest-rooms-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+    .guest-room-option {
+      background: var(--card-solid);
+      border: 1.5px solid var(--border);
+      border-radius: 1rem;
+      padding: 1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65rem;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, box-shadow 0.2s ease;
+      position: relative;
+    }
+    .guest-room-option:hover:not(.is-unavailable) {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+    .guest-room-option.is-selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.2);
+    }
+    .guest-room-option.is-unavailable {
+      opacity: 0.56;
+      cursor: not-allowed;
+      background: var(--input-bg);
+      border-style: dashed;
+    }
+    .guest-room-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .guest-room-tag {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      padding: 0.16rem 0.52rem;
+      border-radius: 999px;
+    }
+
+    .guest-receipt-box {
+      background: var(--card-solid);
+      border: 1px solid var(--border-strong);
+      border-radius: 1.2rem;
+      padding: 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+    .guest-receipt-details {
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.9rem;
+      padding: 1rem;
+      margin: 1rem auto;
+      max-width: 520px;
+      text-align: left;
+      font-size: 0.83rem;
+      display: grid;
+      gap: 0.42rem;
+    }
+
+    .link-box-display {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      border-radius: 0.68rem;
+      border: 1px solid var(--border-strong);
+      background: var(--input-bg);
+      color: var(--primary-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    @media (max-width: 720px) {
+      .guest-dates-grid { grid-template-columns: 1fr 1fr; }
+      .guest-rooms-grid { grid-template-columns: 1fr; }
+      .guest-hero-title { font-size: 1.65rem; }
+    }
+
     /* Responsive Breakpoints */
     @media (min-width: 800px) {
       .app-header, .date-indicator-bar {
@@ -1437,14 +1625,17 @@
   </div>
 
   <div class="app-shell">
-    <!-- App Header -->
-    <header class="app-header">
+    <!-- App Header (Admin Operations) -->
+    <header class="app-header admin-only-ui">
       <div>
         <div class="brand-kicker">Boutique Guesthouse · Ella</div>
         <div class="brand-title">✦ Morning Glow Ella</div>
         <div class="brand-sub">Guest Experience & Operations Desk</div>
       </div>
       <div class="header-actions">
+        <button class="sync-pill-btn" onclick="openShareLinkModal()" title="Share Visitor Booking Link">
+          <span>🔗 Guest Link</span>
+        </button>
         <button id="themeToggleBtn" class="icon-btn" onclick="toggleTheme()" title="Switch Daylight Mist / Midnight Ella Theme" aria-label="Toggle color theme">
           🌙
         </button>
@@ -1456,7 +1647,7 @@
     </header>
 
     <!-- Live Date Status -->
-    <div class="date-indicator-bar">
+    <div class="date-indicator-bar admin-only-ui">
       <div>
         <span style="color:var(--text-muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em;">Operations Date: </span>
         <span id="headerTodayDate" style="color:var(--primary-dark);">--</span>
@@ -1468,7 +1659,7 @@
     </div>
 
     <!-- Editorial Welcome Panel -->
-    <section class="welcome-panel" aria-label="Guest experience overview">
+    <section class="welcome-panel admin-only-ui" aria-label="Guest experience overview">
       <div class="welcome-panel-inner">
         <div>
           <div class="welcome-kicker">Daily Service Brief</div>
@@ -1476,6 +1667,9 @@
           <div class="welcome-copy">Coordinate housekeeping readiness, breakfast counts, payments, and guest messages in real time.</div>
         </div>
         <div class="welcome-actions">
+          <button type="button" class="btn-action-small" style="background:rgba(255,255,255,0.14); color:#ffffff; border-color:rgba(255,255,255,0.28); padding:0.62rem 0.9rem;" onclick="openShareLinkModal()">
+            <span>🔗 Visitor Booking Link</span>
+          </button>
           <button type="button" class="btn-gold" onclick="openAddModal()">
             <span>＋ New Reservation</span>
           </button>
@@ -1484,7 +1678,7 @@
     </section>
 
     <!-- Search, Filter, Stats & Kitchen Summary -->
-    <div class="view-content" style="padding-bottom: 0;">
+    <div class="view-content admin-only-ui" style="padding-bottom: 0;">
       <div class="ops-toolbar">
         <div class="ops-toolbar-grid">
           <input id="bookingSearch" class="toolbar-field toolbar-search" type="search" placeholder="Search guest, room, phone, meal plan or notes..." oninput="handleFilterChange()" />
@@ -1499,6 +1693,7 @@
           </select>
           <select id="filterMethod" class="toolbar-field" onchange="handleFilterChange()">
             <option value="">All channels</option>
+            <option value="Direct Website">Direct Website</option>
             <option value="Booking.com">Booking.com</option>
             <option value="Airbnb">Airbnb</option>
             <option value="Facebook / Phone">Facebook / Phone</option>
@@ -1556,8 +1751,8 @@
       </div>
     </div>
 
-    <!-- Main View Container -->
-    <div class="view-content">
+    <!-- Main View Container (Admin Operations) -->
+    <div class="view-content admin-only-ui">
 
       <!-- View 1: Daily Prep (Default) -->
       <div id="viewAgenda">
@@ -1684,8 +1879,134 @@
 
     </div>
 
+    <!-- ==========================================
+         DEDICATED VISITOR RESERVATION PORTAL (?book=1)
+         Strictly isolated from internal operations
+         ========================================== -->
+    <main class="guest-portal-shell" id="guestPortalShell" aria-label="Guest Room Reservation">
+      <div class="guest-hero reveal-item">
+        <div class="guest-hero-top">
+          <div class="welcome-kicker" style="margin:0;">Boutique Guesthouse · Ella, Sri Lanka</div>
+          <div style="display:flex; gap:0.45rem; align-items:center;">
+            <button id="exitGuestPreviewBtn" class="btn-action-small" style="display:none; background:rgba(255,255,255,0.18); color:#fff; border-color:rgba(255,255,255,0.32);" onclick="exitGuestPortalPreview()">← Back to Ops</button>
+            <button id="guestThemeToggleBtn" class="icon-btn" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.24);" onclick="toggleTheme()" title="Switch Theme">🌙</button>
+          </div>
+        </div>
+        <h1 class="guest-hero-title">✦ Morning Glow Ella</h1>
+        <p class="guest-hero-sub">Reserve your misty highland sanctuary directly. Select your dates below to view real-time room availability.</p>
+      </div>
+
+      <!-- Step 1: Select Dates & Guests -->
+      <section class="guest-card reveal-item" style="--stagger:1" id="guestStepDatesCard">
+        <div class="guest-step-title">
+          <span>1. Choose Your Stay Dates</span>
+          <span class="night-badge-live" id="guestPortalNightBadge">1 night</span>
+        </div>
+        <div class="guest-step-sub">Already booked rooms are automatically locked for your selected dates.</div>
+        <div class="guest-dates-grid">
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Check-In Date</label>
+            <input type="date" id="guestCheckIn" onchange="handleGuestDateChange()" required />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Check-Out Date</label>
+            <input type="date" id="guestCheckOut" onchange="handleGuestDateChange()" required />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Adults</label>
+            <input type="number" id="guestAdults" min="1" max="12" value="2" onchange="renderGuestRoomGrid()" />
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label>Children</label>
+            <input type="number" id="guestChildren" min="0" max="10" value="0" onchange="renderGuestRoomGrid()" />
+          </div>
+        </div>
+        <div id="guestPortalSyncNote" style="margin-top:0.65rem; font-size:0.73rem; color:var(--text-muted); display:flex; align-items:center; gap:0.4rem;">
+          <span class="live-dot"></span>
+          <span id="guestAvailabilityStatusText">Checking live room availability...</span>
+        </div>
+      </section>
+
+      <!-- Step 2: Select Available Room -->
+      <section class="guest-card reveal-item" style="--stagger:2" id="guestStepRoomsCard">
+        <div class="guest-step-title">
+          <span>2. Select an Available Room</span>
+          <span class="section-count-pill" id="guestAvailableCountPill">6 Rooms</span>
+        </div>
+        <div class="guest-step-sub">Tap an available room below to select it for your stay.</div>
+        <div class="guest-rooms-grid" id="guestRoomsGrid"></div>
+      </section>
+
+      <!-- Step 3: Guest Details & Submit -->
+      <section class="guest-card reveal-item" style="--stagger:3" id="guestStepFormCard">
+        <div class="guest-step-title">
+          <span>3. Complete Your Reservation</span>
+          <span class="section-count-pill" id="guestSelectedRoomPill">No room selected</span>
+        </div>
+        <div class="guest-step-sub">Your reservation request is recorded immediately and confirmed by our Ella front desk.</div>
+
+        <div id="guestPortalAlert" class="form-alert"></div>
+
+        <form id="guestPortalForm" onsubmit="handleGuestPortalSubmit(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="guestFullName" placeholder="e.g. Sarah Jenkins" required />
+            </div>
+            <div class="form-group">
+              <label>WhatsApp / Phone Number *</label>
+              <input type="tel" id="guestPhone" placeholder="+94 7X XXX XXXX or international" required />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="guestEmail" placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label>Preferred Meal Plan</label>
+              <select id="guestMealPlan">
+                <option value="BB">Bed & Breakfast (Recommended)</option>
+                <option value="Room Only">Room Only</option>
+                <option value="Half Board">Half Board (Breakfast & Dinner)</option>
+                <option value="Full Board">Full Board</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Arrival Time & Special Requests (Optional)</label>
+            <textarea id="guestNotes" rows="2" placeholder="Estimated arrival time, train pickup request, dietary preferences, or extra bed..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-save" id="guestSubmitBtn" style="width:100%; font-size:0.95rem; padding:0.92rem;">
+            Confirm Reservation Request
+          </button>
+        </form>
+      </section>
+
+      <!-- Step 4: Booking Receipt (Shown after submission) -->
+      <section class="guest-receipt-box reveal-item" id="guestReceiptSection" style="display:none;">
+        <div style="font-size:2.4rem; margin-bottom:0.35rem;">🌿</div>
+        <div class="brand-kicker">Reservation Received</div>
+        <h2 style="font-family:var(--font-serif); font-size:1.85rem; color:var(--primary-dark); margin:0.2rem 0;">Ayubowan, <span id="receiptGuestName">Guest</span>!</h2>
+        <p style="font-size:0.84rem; color:var(--text-muted); max-width:480px; margin:0 auto;">
+          Your stay request at <strong>Morning Glow Ella</strong> has been saved and our host desk has been notified.
+        </p>
+
+        <div class="guest-receipt-details" id="receiptDetailsBox"></div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.65rem; justify-content:center; margin-top:1.1rem;">
+          <button type="button" class="btn btn-copy" style="flex:0 1 auto; padding:0.75rem 1.2rem;" onclick="resetGuestPortalForAnotherBooking()">
+            ＋ Book Another Room
+          </button>
+        </div>
+      </section>
+    </main>
+
     <!-- Floating Add Booking Button -->
-    <button class="fab" onclick="openAddModal()" title="New Reservation">＋</button>
+    <button class="fab admin-only-ui" onclick="openAddModal()" title="New Reservation">＋</button>
 
     <div class="developer-credit">Developed by <strong>Shan Ranasinghe</strong></div>
   </div>
@@ -1781,6 +2102,7 @@
           <div class="form-group">
             <label>Booking Channel</label>
             <select id="modalMethod" required>
+              <option value="Direct Website">Direct Website</option>
               <option value="Booking.com">Booking.com</option>
               <option value="Airbnb">Airbnb</option>
               <option value="Facebook / Phone">Facebook / Phone</option>
@@ -1885,18 +2207,45 @@
     </div>
   </div>
 
+  <!-- Shareable Visitor Reservation Link Modal -->
+  <div class="modal-overlay" id="shareLinkModal" onclick="if(event.target.id==='shareLinkModal') closeShareLinkModal()">
+    <div class="sheet-modal" style="max-width: 520px;" onclick="event.stopPropagation()">
+      <div class="sheet-handle"></div>
+      <div class="sheet-head">
+        <div>
+          <div class="brand-kicker" style="margin-bottom:0.15rem;">Public Booking Storefront</div>
+          <h3>Visitor Reservation Link</h3>
+        </div>
+        <button class="icon-btn" style="border:none;" onclick="closeShareLinkModal()">✕</button>
+      </div>
+      <p style="font-size:0.82rem; color:var(--text-muted); line-height:1.5; margin-bottom:0.85rem;">
+        Share this direct booking link with visitors on WhatsApp, Instagram, or your website. Guests will only see live room availability and cannot access your admin dashboard or other guest details.
+      </p>
+      <div class="form-group">
+        <label>Direct Guest Booking URL</label>
+        <input type="text" id="visitorBookingUrlInput" class="link-box-display" readonly onclick="this.select()" />
+      </div>
+      <div class="message-channel-row" style="flex-wrap: wrap;">
+        <button type="button" class="btn btn-save" onclick="copyVisitorBookingLink()">📋 Copy Link</button>
+        <button type="button" class="btn btn-copy" id="shortenUrlBtn" onclick="shortenVisitorBookingLink()">✨ Shorten</button>
+        <button type="button" class="btn btn-whatsapp" onclick="shareVisitorLinkWhatsApp()">💬 WhatsApp</button>
+        <button type="button" class="btn btn-copy" onclick="previewVisitorPortal()">👁️ Preview</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toastMsg">Syncing...</div>
 
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx_d2p1rQqgLPnVuDcvRek33rC7AJVwxuWzP_Yf2P0FL_eMhr3KV7gFuzVo0XX1IGS9/exec";
 
     const ROOMS = [
-      { id: "Double Room 1", name: "Double Room 1", type: "Standard Double" },
-      { id: "Double Room 2", name: "Double Room 2", type: "Deluxe Double" },
-      { id: "Triple Room", name: "Triple Room", type: "Deluxe Triple" },
-      { id: "Family Suite", name: "Family Suite", type: "Spacious Suite" },
-      { id: "Suite", name: "Suite", type: "Panoramic Suite" },
-      { id: "Double Room 3", name: "Double Room 3", type: "Standard Double" }
+      { id: "Double Room 1", name: "Double Room 1", type: "Standard Double", capacity: "Up to 2 Guests", bed: "Queen Bed", desc: "Cozy garden-level retreat with private balcony and morning mist views." },
+      { id: "Double Room 2", name: "Double Room 2", type: "Deluxe Double", capacity: "Up to 2 Guests", bed: "King Bed", desc: "Elevated deluxe double featuring warm timber accents and tea lounge." },
+      { id: "Triple Room", name: "Triple Room", type: "Deluxe Triple", capacity: "Up to 3 Guests", bed: "1 King + 1 Single", desc: "Spacious hillside room ideal for small groups or friends exploring Ella." },
+      { id: "Family Suite", name: "Family Suite", type: "Spacious Suite", capacity: "Up to 4 Guests", bed: "2 Queen Beds", desc: "Generous interconnected suite designed for families with mountain views." },
+      { id: "Suite", name: "Suite", type: "Panoramic Suite", capacity: "Up to 2 Guests", bed: "Canopy King Bed", desc: "Signature panoramic ridge suite overlooking Ella Gap at sunrise." },
+      { id: "Double Room 3", name: "Double Room 3", type: "Standard Double", capacity: "Up to 2 Guests", bed: "Queen Bed", desc: "Quiet sanctuary surrounded by lush tropical foliage and birdsong." }
     ];
 
     const HK_CYCLE = ["not-started", "in-progress", "ready", "inspected"];
@@ -1918,39 +2267,13 @@
     let currentDate = new Date();
     let currentTab = 'agenda';
     let activeQuickChip = 'all';
+    let isGuestPortalMode = false;
+    let selectedGuestRoomId = "";
     let syncInProgress = false;
     let lastSyncAt = null;
     const STATUS_ORDER = { pending: 1, confirmed: 2, 'checked-in': 3, 'checked-out': 4, cancelled: 5 };
 
-    // Theme Initialization & Switcher
-    function initTheme() {
-      const savedTheme = localStorage.getItem("morning_glow_theme") || "light";
-      applyTheme(savedTheme, false);
-    }
-
-    function toggleTheme() {
-      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
-      const next = current === "dark" ? "light" : "dark";
-      applyTheme(next, true);
-    }
-
-    function applyTheme(theme, notify) {
-      if (theme === "dark") {
-        document.documentElement.setAttribute("data-theme", "dark");
-        const btn = document.getElementById("themeToggleBtn");
-        if (btn) btn.innerText = "☀️";
-      } else {
-        document.documentElement.removeAttribute("data-theme");
-        const btn = document.getElementById("themeToggleBtn");
-        if (btn) btn.innerText = "🌙";
-      }
-      localStorage.setItem("morning_glow_theme", theme);
-      if (notify) {
-        showToast(theme === "dark" ? "Midnight Ella theme active 🌙" : "Daylight Mist theme active ☀️");
-      }
-    }
-
-    // Helper: Local date string in YYYY-MM-DD
+    // Date & Normalization Helpers
     function getLocalDateString(d) {
       const year = d.getFullYear();
       const month = String(d.getMonth() + 1).padStart(2, '0');
@@ -1958,7 +2281,6 @@
       return `${year}-${month}-${day}`;
     }
 
-    // Safe local date parser to prevent UTC midnight day shifts
     function parseLocalDate(dateStr) {
       if (!dateStr) return new Date();
       const parts = String(dateStr).slice(0, 10).split('-').map(Number);
@@ -1999,10 +2321,39 @@
       };
     }
 
-    // Load cached bookings
-    const cached = localStorage.getItem("morning_glow_bookings");
-    if (cached) {
-      try { bookings = JSON.parse(cached).map(normaliseBooking); } catch(e) { bookings = []; }
+    // Theme Switcher
+    function initTheme() {
+      const saved = localStorage.getItem("morning_glow_theme") || "light";
+      applyTheme(saved, false);
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(current === "dark" ? "light" : "dark", true);
+    }
+
+    function applyTheme(theme, notify) {
+      const adminBtn = document.getElementById("themeToggleBtn");
+      const guestBtn = document.getElementById("guestThemeToggleBtn");
+      if (theme === "dark") {
+        document.documentElement.setAttribute("data-theme", "dark");
+        if (adminBtn) adminBtn.innerText = "☀️";
+        if (guestBtn) guestBtn.innerText = "☀️";
+      } else {
+        document.documentElement.removeAttribute("data-theme");
+        if (adminBtn) adminBtn.innerText = "🌙";
+        if (guestBtn) guestBtn.innerText = "🌙";
+      }
+      localStorage.setItem("morning_glow_theme", theme);
+      if (notify) showToast(theme === "dark" ? "Midnight Ella theme 🌙" : "Daylight Mist theme ☀️");
+    }
+
+    // Load cached bookings on startup
+    try {
+      const cached = localStorage.getItem("morning_glow_bookings");
+      if (cached) bookings = JSON.parse(cached).map(normaliseBooking);
+    } catch (e) {
+      bookings = [];
     }
 
     window.addEventListener("DOMContentLoaded", () => {
@@ -2011,17 +2362,331 @@
       const formattedHeaderDate = today.toLocaleDateString('en-US', {
         weekday: 'short', year: 'numeric', month: 'short', day: 'numeric'
       });
-      document.getElementById("headerTodayDate").innerText = `${formattedHeaderDate} (${getLocalDateString(today)})`;
+      const headerDateEl = document.getElementById("headerTodayDate");
+      if (headerDateEl) headerDateEl.innerText = `${formattedHeaderDate} (${getLocalDateString(today)})`;
+
       populateRoomFilter();
       updateClock();
       setInterval(updateClock, 30000);
-      renderCurrentView();
+
+      if (detectGuestPortalMode()) {
+        isGuestPortalMode = true;
+        document.body.classList.add("guest-portal-mode");
+        initGuestPortal();
+      } else {
+        renderCurrentView();
+      }
       fetchFromGoogleSheet();
     });
 
-    function updateClock() {
-      const el = document.getElementById("liveClockDisplay");
-      if (el) el.innerText = new Intl.DateTimeFormat('en-LK', { timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit', hour12: true }).format(new Date()) + ' · Ella';
+    function detectGuestPortalMode() {
+      const search = (window.location.search || "").toLowerCase();
+      const params = new URLSearchParams(search);
+      const hash = (window.location.hash || "").toLowerCase();
+      return (
+        params.has("book") ||
+        params.has("b") ||
+        params.get("guest") === "1" ||
+        hash === "#reserve" ||
+        hash === "#book" ||
+        hash === "#b"
+      );
+    }
+
+    function getVisitorBookingUrl() {
+      const base = window.location.href.split('?')[0].split('#')[0];
+      return `${base}?book`;
+    }
+
+    function openShareLinkModal() {
+      const input = document.getElementById("visitorBookingUrlInput");
+      if (input) input.value = getVisitorBookingUrl();
+      const shortenBtn = document.getElementById("shortenUrlBtn");
+      if (shortenBtn) {
+        shortenBtn.disabled = false;
+        shortenBtn.innerText = "✨ Shorten";
+      }
+      document.getElementById("shareLinkModal").style.display = "flex";
+    }
+
+    async function shortenVisitorBookingLink() {
+      const input = document.getElementById("visitorBookingUrlInput");
+      const btn = document.getElementById("shortenUrlBtn");
+      if (!input) return;
+      const longUrl = input.value.trim();
+
+      if (longUrl.startsWith("blob:") || longUrl.includes("localhost") || longUrl.includes("127.0.0.1")) {
+        showToast("Host your page online first to generate a public short link");
+        return;
+      }
+
+      if (btn) {
+        btn.disabled = true;
+        btn.innerText = "Shortening...";
+      }
+
+      try {
+        const res = await fetch(`https://is.gd/create.php?format=simple&url=${encodeURIComponent(longUrl)}`);
+        if (!res.ok) throw new Error("Shortener unavailable");
+        const shortUrl = (await res.text()).trim();
+        if (shortUrl.startsWith("http")) {
+          input.value = shortUrl;
+          input.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          showToast("Short link created & copied ✓");
+        } else {
+          throw new Error("Invalid short URL");
+        }
+      } catch (err) {
+        showToast("Could not shorten right now · compact link kept");
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.innerText = "✨ Shorten";
+        }
+      }
+    }
+
+    function closeShareLinkModal() {
+      document.getElementById("shareLinkModal").style.display = "none";
+    }
+
+    function copyVisitorBookingLink() {
+      const input = document.getElementById("visitorBookingUrlInput");
+      if (!input) return;
+      input.select();
+      try {
+        document.execCommand("copy");
+        showToast("Visitor booking link copied ✓");
+      } catch (e) {
+        showToast("Select and copy the link above");
+      }
+    }
+
+    function shareVisitorLinkWhatsApp() {
+      const input = document.getElementById("visitorBookingUrlInput");
+      const url = (input && input.value.trim()) ? input.value.trim() : getVisitorBookingUrl();
+      const text = `Ayubowan! You can check live room availability and reserve your stay at Morning Glow Ella directly here:\n${url}`;
+      window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
+
+    function previewVisitorPortal() {
+      closeShareLinkModal();
+      isGuestPortalMode = true;
+      document.body.classList.add("guest-portal-mode");
+      const exitBtn = document.getElementById("exitGuestPreviewBtn");
+      if (exitBtn) exitBtn.style.display = "inline-flex";
+      initGuestPortal();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      showToast("Previewing Guest Booking Page");
+    }
+
+    function exitGuestPortalPreview() {
+      isGuestPortalMode = false;
+      document.body.classList.remove("guest-portal-mode");
+      const exitBtn = document.getElementById("exitGuestPreviewBtn");
+      if (exitBtn) exitBtn.style.display = "none";
+      renderCurrentView();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Embedded Guest Portal Functions
+    function isGuestRoomAvailable(roomName, checkIn, checkOut) {
+      if (!checkIn || !checkOut || checkOut <= checkIn) return false;
+      return !bookings.some(b => {
+        if (b.status === "cancelled") return false;
+        if (b.roomId !== roomName) return false;
+        return (checkIn < b.checkOut && checkOut > b.checkIn);
+      });
+    }
+
+    function initGuestPortal() {
+      const today = new Date();
+      const tmrw = new Date();
+      tmrw.setDate(tmrw.getDate() + 1);
+
+      const ciInput = document.getElementById("guestCheckIn");
+      const coInput = document.getElementById("guestCheckOut");
+      if (ciInput && coInput) {
+        ciInput.min = getLocalDateString(today);
+        if (!ciInput.value) ciInput.value = getLocalDateString(today);
+        coInput.min = getLocalDateString(tmrw);
+        if (!coInput.value || coInput.value <= ciInput.value) coInput.value = getLocalDateString(tmrw);
+      }
+      const statusEl = document.getElementById("guestAvailabilityStatusText");
+      if (statusEl) statusEl.innerText = "Live room availability updated";
+      renderGuestRoomGrid();
+    }
+
+    function handleGuestDateChange() {
+      const ciInput = document.getElementById("guestCheckIn");
+      const coInput = document.getElementById("guestCheckOut");
+      if (!ciInput || !coInput || !ciInput.value) return;
+
+      const nextDay = parseLocalDate(ciInput.value);
+      nextDay.setDate(nextDay.getDate() + 1);
+      const minOutStr = getLocalDateString(nextDay);
+      coInput.min = minOutStr;
+
+      if (!coInput.value || coInput.value <= ciInput.value) {
+        coInput.value = minOutStr;
+      }
+      renderGuestRoomGrid();
+    }
+
+    function renderGuestRoomGrid() {
+      const checkIn = document.getElementById("guestCheckIn")?.value;
+      const checkOut = document.getElementById("guestCheckOut")?.value;
+      const nights = calculateNights(checkIn, checkOut);
+
+      const nightBadge = document.getElementById("guestPortalNightBadge");
+      if (nightBadge) nightBadge.innerText = `${nights} night${nights === 1 ? "" : "s"}`;
+
+      if (selectedGuestRoomId && !isGuestRoomAvailable(selectedGuestRoomId, checkIn, checkOut)) {
+        selectedGuestRoomId = "";
+      }
+
+      let availableCount = 0;
+      const grid = document.getElementById("guestRoomsGrid");
+      if (!grid) return;
+
+      grid.innerHTML = ROOMS.map((room, idx) => {
+        const available = isGuestRoomAvailable(room.name, checkIn, checkOut);
+        if (available) availableCount++;
+        const isSelected = available && selectedGuestRoomId === room.name;
+
+        return `
+          <div class="guest-room-option reveal-item ${available ? "" : "is-unavailable"} ${isSelected ? "is-selected" : ""}"
+               style="--stagger:${idx}"
+               onclick="${available ? `selectGuestRoom('${room.name}')` : `showToast('This room is already booked for your selected dates')`}">
+            <div>
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem; margin-bottom:0.35rem;">
+                <div>
+                  <div style="font-weight:800; font-size:1rem; color:var(--espresso);">${escapeHtml(room.name)}</div>
+                  <div style="font-size:0.72rem; color:var(--text-muted); font-weight:600;">${escapeHtml(room.type)}</div>
+                </div>
+                ${available
+                  ? `<span class="status-badge badge-checkin">${isSelected ? "✓ Selected" : "Available"}</span>`
+                  : `<span class="status-badge badge-cancelled">Already Booked</span>`}
+              </div>
+              <p style="font-size:0.78rem; color:var(--text-muted); line-height:1.45; margin-bottom:0.5rem;">
+                ${escapeHtml(room.desc)}
+              </p>
+            </div>
+            <div class="guest-room-badges">
+              <span class="guest-room-tag">🛏️ ${escapeHtml(room.bed)}</span>
+              <span class="guest-room-tag">👥 ${escapeHtml(room.capacity)}</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const availPill = document.getElementById("guestAvailableCountPill");
+      if (availPill) availPill.innerText = `${availableCount} of ${ROOMS.length} Available`;
+      const selPill = document.getElementById("guestSelectedRoomPill");
+      if (selPill) selPill.innerText = selectedGuestRoomId ? `Selected: ${selectedGuestRoomId}` : "No room selected";
+    }
+
+    function selectGuestRoom(roomName) {
+      const checkIn = document.getElementById("guestCheckIn")?.value;
+      const checkOut = document.getElementById("guestCheckOut")?.value;
+      if (!isGuestRoomAvailable(roomName, checkIn, checkOut)) {
+        showToast("Sorry, this room is already booked for those dates");
+        return;
+      }
+      selectedGuestRoomId = roomName;
+      const alertEl = document.getElementById("guestPortalAlert");
+      if (alertEl) alertEl.style.display = "none";
+      renderGuestRoomGrid();
+    }
+
+    async function handleGuestPortalSubmit(e) {
+      e.preventDefault();
+      const alertEl = document.getElementById("guestPortalAlert");
+      if (alertEl) alertEl.style.display = "none";
+
+      const checkIn = document.getElementById("guestCheckIn")?.value;
+      const checkOut = document.getElementById("guestCheckOut")?.value;
+      const adults = Math.max(1, Number(document.getElementById("guestAdults")?.value || 2));
+      const children = Math.max(0, Number(document.getElementById("guestChildren")?.value || 0));
+      const guestName = document.getElementById("guestFullName")?.value.trim();
+      const phone = document.getElementById("guestPhone")?.value.trim();
+      const email = document.getElementById("guestEmail")?.value.trim();
+      const mealPlan = document.getElementById("guestMealPlan")?.value || "BB";
+      const notes = document.getElementById("guestNotes")?.value.trim();
+      const submitBtn = document.getElementById("guestSubmitBtn");
+
+      if (!checkIn || !checkOut || checkOut <= checkIn) {
+        if (alertEl) { alertEl.innerText = "Please choose valid Check-In and Check-Out dates."; alertEl.style.display = "block"; }
+        return;
+      }
+      if (!selectedGuestRoomId) {
+        if (alertEl) { alertEl.innerText = "Please select an available room in Step 2 before confirming."; alertEl.style.display = "block"; }
+        return;
+      }
+
+      if (submitBtn) { submitBtn.disabled = true; submitBtn.innerText = "Verifying availability..."; }
+      await fetchFromGoogleSheet();
+
+      if (!isGuestRoomAvailable(selectedGuestRoomId, checkIn, checkOut)) {
+        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerText = "Confirm Reservation Request"; }
+        selectedGuestRoomId = "";
+        renderGuestRoomGrid();
+        if (alertEl) { alertEl.innerText = "That room was just booked for your dates. Please select another available room."; alertEl.style.display = "block"; }
+        return;
+      }
+
+      const newRes = normaliseBooking({
+        id: "MG-" + Date.now().toString(36).toUpperCase(),
+        roomId: selectedGuestRoomId,
+        guestName,
+        phone,
+        email,
+        adults,
+        children,
+        mealPlan,
+        payment: "unpaid",
+        housekeeping: "not-started",
+        amount: 0,
+        checkIn,
+        checkOut,
+        method: "Direct Website",
+        status: "pending",
+        notes
+      });
+
+      bookings.push(newRes);
+      localStorage.setItem("morning_glow_bookings", JSON.stringify(bookings));
+      await pushToGoogleSheet();
+
+      if (submitBtn) { submitBtn.disabled = false; submitBtn.innerText = "Confirm Reservation Request"; }
+
+      document.getElementById("guestStepDatesCard").style.display = "none";
+      document.getElementById("guestStepRoomsCard").style.display = "none";
+      document.getElementById("guestStepFormCard").style.display = "none";
+      document.getElementById("receiptGuestName").innerText = guestName;
+
+      const nights = calculateNights(checkIn, checkOut);
+      document.getElementById("receiptDetailsBox").innerHTML = `
+        <div><strong>Booking Reference:</strong> ${escapeHtml(newRes.id)}</div>
+        <div><strong>Selected Room:</strong> ${escapeHtml(newRes.roomId)}</div>
+        <div><strong>Check-In:</strong> ${escapeHtml(checkIn)}</div>
+        <div><strong>Check-Out:</strong> ${escapeHtml(checkOut)} (${nights} night${nights === 1 ? "" : "s"})</div>
+        <div><strong>Guests:</strong> ${adults} Adult${adults === 1 ? "" : "s"}${children > 0 ? `, ${children} Child${children === 1 ? "" : "ren"}` : ""}</div>
+        <div><strong>Meal Plan:</strong> ${escapeHtml(mealPlan)}</div>
+        <div><strong>Contact:</strong> ${escapeHtml(phone)}${email ? ` · ${escapeHtml(email)}` : ""}</div>
+      `;
+      document.getElementById("guestReceiptSection").style.display = "block";
+    }
+
+    function resetGuestPortalForAnotherBooking() {
+      selectedGuestRoomId = "";
+      document.getElementById("guestPortalForm").reset();
+      document.getElementById("guestReceiptSection").style.display = "none";
+      document.getElementById("guestStepDatesCard").style.display = "block";
+      document.getElementById("guestStepRoomsCard").style.display = "block";
+      document.getElementById("guestStepFormCard").style.display = "block";
+      renderGuestRoomGrid();
     }
 
     function populateRoomFilter() {
@@ -2305,6 +2970,10 @@
     }
 
     function renderCurrentView() {
+      if (isGuestPortalMode) {
+        renderGuestRoomGrid();
+        return;
+      }
       updateDashboardStats();
       if (currentTab === 'agenda') renderDailyOperations();
       else if (currentTab === 'timeline') renderTimeline();
@@ -2671,6 +3340,7 @@
 
       // 1. Channel Breakdown
       const channels = [
+        { name: 'Direct Website', color: 'var(--ch-direct)' },
         { name: 'Booking.com', color: 'var(--ch-booking)' },
         { name: 'Airbnb', color: 'var(--ch-airbnb)' },
         { name: 'Facebook / Phone', color: 'var(--ch-phone)' },
@@ -3213,6 +3883,18 @@
     function nextMonth() {
       currentDate.setMonth(currentDate.getMonth() + 1);
       renderTimeline();
+    }
+
+    function updateClock() {
+      const el = document.getElementById("liveClockDisplay");
+      if (el) {
+        el.innerText = new Intl.DateTimeFormat('en-LK', {
+          timeZone: 'Asia/Colombo',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true
+        }).format(new Date()) + ' · Ella';
+      }
     }
 
     function showToast(msg) {
